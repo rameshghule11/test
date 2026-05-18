@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IDIMS Dashboard</title>
+
+  
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f6fb;
+    }
+
+    .app{
+      display:flex;
+      height:100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+      width:240px;
+      background:white;
+      padding:20px;
+      border-right:1px solid #ddd;
+    }
+
+    .logo{
+      font-size:22px;
+      font-weight:bold;
+      color:#1d2d5a;
+      margin-bottom:30px;
+    }
+
+    .menu-item{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:14px;
+      border-radius:10px;
+      margin-bottom:10px;
+      cursor:pointer;
+      color:#23396b;
+      transition:0.3s;
+    }
+
+    .menu-item:hover{
+      background:#e9efff;
+    }
+
+    .menu-item i{
+      width:20px;
+    }
+
+    /* MAIN */
+
+    .main{
+      flex:1;
+      padding:20px;
+      overflow:auto;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:20px;
+    }
+
+    .topbar h1{
+      color:#24386a;
+      font-size:36px;
+    }
+
+    .top-icons{
+      display:flex;
+      gap:15px;
+      align-items:center;
+    }
+
+    .circle{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      background:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* CARD */
+
+    .card{
+      background:white;
+      border-radius:20px;
+      padding:20px;
+      margin-bottom:20px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .steps{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .step{
+      background:#1d2d5a;
+      color:white;
+      padding:14px 20px;
+      border-radius:10px;
+      flex:1;
+      text-align:center;
+      min-width:150px;
+    }
+
+    .details{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+      margin-bottom:20px;
+      color:#24386a;
+      font-size:14px;
+    }
+
+    .btn-group{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:12px 18px;
+      border-radius:10px;
+      border:1px solid #1d2d5a;
+      background:white;
+      color:#1d2d5a;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#1d2d5a;
+      color:white;
+    }
+
+    /* CONTENT */
+
+    .content{
+      display:grid;
+      grid-template-columns:2fr 1fr;
+      gap:20px;
+    }
+
+    /* TABLE */
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+    }
+
+    th{
+      background:#24386a;
+      color:white;
+      padding:14px;
+      text-align:left;
+    }
+
+    td{
+      padding:14px;
+      border-bottom:1px solid #ddd;
+    }
+
+    .done-btn{
+      background:#24386a;
+      color:white;
+      border:none;
+      padding:10px 15px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    /* FORM */
+
+    .form-group{
+      margin-bottom:18px;
+    }
+
+    .form-group label{
+      display:block;
+      margin-bottom:8px;
+      color:#24386a;
+      font-weight:bold;
+    }
+
+    .form-group input,
+    .form-group select{
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:1px solid #ccc;
+    }
+
+    .submit-area{
+      display:flex;
+      justify-content:flex-end;
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .primary{
+      background:#24386a;
+      color:white;
+      border:none;
+    }
+
+    @media(max-width:1000px){
+      .content{
+        grid-template-columns:1fr;
+      }
+
+      .sidebar{
+        display:none;
+      }
+
+      .topbar h1{
+        font-size:24px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function App(){
+
+  const menuItems = [
+    "Dashboard",
+    "Activity Login",
+    "Project Navigator",
+    "Mindmap",
+    "Human Resource",
+    "Sales",
+    "Purchase",
+    "Productivity",
+    "Accounts",
+    "WMS",
+    "Smart View",
+    "Record Management",
+    "Master"
+  ];
+
+  const products = [
+    {
+      name:"Non-Contact Infrared Forehead",
+      make:"Measuring Device",
+      model:"MA02",
+      qty:10,
+      price:"$75000"
+    },
+    {
+      name:"RT-PCR Machine",
+      make:"Thermo Fisher",
+      model:"QuantStudio 5",
+      qty:2,
+      price:"$14520"
+    },
+    {
+      name:"Digital ECG Machine",
+      make:"BPL Medical",
+      model:"Cardiart 9108D",
+      qty:5,
+      price:"$544"
+    }
+  ];
+
+  return(
+    <div className="app">
+
+     
+
+      <div className="sidebar">
+
+        <div className="logo">
+          IDIMS PRO
+        </div>
+
+        {
+          menuItems.map((item,index)=>(
+            <div className="menu-item" key={index}>
+              <i className="fa-solid fa-table-cells-large"></i>
+              <span>{item}</span>
+            </div>
+          ))
+        }
+
+      </div>
+
+      
+
+      <div className="main">
+
+      
+
+        <div className="topbar">
+
+          <h1>Welcome to IDIMS Pro</h1>
+
+          <div className="top-icons">
+
+            <div className="circle">
+              <i className="fa-solid fa-bell"></i>
+            </div>
+
+            <div className="circle">
+              <i className="fa-solid fa-gear"></i>
+            </div>
+
+            <div className="circle">
+              <i className="fa-solid fa-user"></i>
+            </div>
+
+          </div>
+
+        </div>
+
+       
+
+        <div className="card">
+
+          <div className="steps">
+
+            <div className="step">Inquiry Received</div>
+            <div className="step">Lead Acknowledgment</div>
+            <div className="step">Product Sourcing</div>
+            <div className="step">Quotation Shared</div>
+            <div className="step">Victory Stage</div>
+
+          </div>
+
+          <div className="details">
+
+            <span><b>Opportunity ID:</b> 673273474</span>
+            <span><b>Date:</b> 11/09/2024</span>
+            <span><b>Product:</b> RT PCR Machine</span>
+            <span><b>Customer:</b> Avneesh Kumar</span>
+
+          </div>
+
+          <div className="btn-group">
+
+            <button className="btn">Add Product</button>
+            <button className="btn">Product Directory</button>
+            <button className="btn">Change Owner</button>
+            <button className="btn">Remark</button>
+            <button className="btn">Add Follow Up</button>
+
+          </div>
+
+        </div>
+
+      
+
+        <div className="content">
+
+         
+
+          <div className="card">
+
+            <h2 style={{color:"#24386a"}}>
+              Product Details
+            </h2>
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Make</th>
+                  <th>Model</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                {
+                  products.map((item,index)=>(
+                    <tr key={index}>
+                      <td>{item.name}</td>
+                      <td>{item.make}</td>
+                      <td>{item.model}</td>
+                      <td>{item.qty}</td>
+                      <td>{item.price}</td>
+                      <td>
+                        <button className="done-btn">
+                          Mark Done
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+
+          <div className="card">
+
+            <h2 style={{color:"#24386a",marginBottom:"20px"}}>
+              Task Manager
+            </h2>
+
+            <div className="form-group">
+              <label>Sales Person</label>
+              <input type="text" placeholder="Enter Name"/>
+            </div>
+
+            <div className="form-group">
+              <label>Purchase Decision Maker</label>
+              <input type="text" placeholder="Enter Name"/>
+            </div>
+
+            <div className="form-group">
+              <label>Mobile Number</label>
+              <input type="text" placeholder="Enter Mobile"/>
+            </div>
+
+            <div className="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="Enter Email"/>
+            </div>
+
+            <div className="form-group">
+              <label>Lead Status</label>
+
+              <select>
+                <option>Select Status</option>
+                <option>Pending</option>
+                <option>Completed</option>
+              </select>
+            </div>
+
+            <div className="submit-area">
+
+              <button className="btn">
+                Previous
+              </button>
+
+              <button className="btn primary">
+                Submit & Next
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  )
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<App />);
+
+</script>
+
+</body>
+</html>
